@@ -1,0 +1,34 @@
+# ===== 编译产物 =====
+*.exe
+!third_party/**/*.exe
+*.obj
+*.o
+*.pdb
+*.ilk
+*.exp
+
+# 从 third_party 复制到项目目录的 DLL 副本（可直接从 third_party 重新复制）
+/gmssl.dll
+/sm3_gui/gmssl.dll
+
+# ===== qmake / make 生成文件 =====
+Makefile
+Makefile.Debug
+Makefile.Release
+.qmake.stash
+release/
+debug/
+moc_*.cpp
+*.prl
+
+# ===== 下载的压缩包（已解压到 third_party/） =====
+*.zip
+
+# ===== IDE / 编辑器配置 =====
+*.user
+*.pro.user*
+.idea/
+.vscode/
+*.suo
+*.sln
+*.vcxproj*
