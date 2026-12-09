@@ -88,6 +88,9 @@ static void sm3_compress(sm3_ctx *ctx, const uint8_t block[SM3_BLOCK_SIZE])
 
 void sm3_init(sm3_ctx *ctx)
 {
+    if (ctx == NULL) {
+        return;
+    }
     memcpy(ctx->state, SM3_IV, sizeof(SM3_IV));
     ctx->bitlen = 0;
     ctx->buflen = 0;
@@ -97,6 +100,9 @@ void sm3_update(sm3_ctx *ctx, const void *data, size_t len)
 {
     const uint8_t *p = (const uint8_t *)data;
 
+    if (ctx == NULL || (data == NULL && len > 0)) {
+        return;
+    }
     ctx->bitlen += (uint64_t)len * 8;
     while (len > 0) {
         size_t n = SM3_BLOCK_SIZE - ctx->buflen;
@@ -116,9 +122,15 @@ void sm3_update(sm3_ctx *ctx, const void *data, size_t len)
 
 void sm3_final(sm3_ctx *ctx, uint8_t digest[SM3_DIGEST_SIZE])
 {
-    uint64_t bitlen = ctx->bitlen;
-    size_t i = ctx->buflen;
+    uint64_t bitlen;
+    size_t i;
     int k;
+
+    if (ctx == NULL || digest == NULL) {
+        return;
+    }
+    bitlen = ctx->bitlen;
+    i = ctx->buflen;
 
     ctx->buffer[i++] = 0x80;
     if (i > 56) {
@@ -154,6 +166,10 @@ void sm3_hex(const uint8_t digest[SM3_DIGEST_SIZE], char hex[SM3_DIGEST_SIZE * 2
 {
     static const char chars[] = "0123456789abcdef";
     int i;
+
+    if (digest == NULL || hex == NULL) {
+        return;
+    }
     for (i = 0; i < SM3_DIGEST_SIZE; i++) {
         hex[i * 2]     = chars[digest[i] >> 4];
         hex[i * 2 + 1] = chars[digest[i] & 0x0F];

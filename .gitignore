@@ -7,9 +7,9 @@
 *.ilk
 *.exp
 
-# 从 third_party 复制到项目目录的 DLL 副本（可直接从 third_party 重新复制）
-/gmssl.dll
-/sm3_gui/gmssl.dll
+# GmSSL DLL（third_party 中保留原始文件，其他位置的副本忽略）
+gmssl.dll
+!third_party/**/gmssl.dll
 
 # ===== qmake / make 生成文件 =====
 Makefile

@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include <string.h>
 
-#include "sm3.h"
+#include "../../sm3.h"
 
 static void print_digest(const char *label, const uint8_t digest[SM3_DIGEST_SIZE])
 {
@@ -29,7 +29,4 @@ int main(void)
 
     return 0;
 }
-
-
-
 
